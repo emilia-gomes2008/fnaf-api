@@ -1,12 +1,14 @@
 import { CHARS } from "./database.js";
 import { BOOKS } from "./books_database.js";
 import { QUOTES } from "./quotes.js"; //[cite: 1, 2]
+import { LOCATIONS } from "./locations_database.js";
 
 // ─── Data setup ───────────────────────────────────────────────────────────────
 
 const characters = CHARS.map((char, index) => ({ id: index + 1, ...char })); //[cite: 1]
 const books = BOOKS.map((book, index) => ({ id: index + 1, ...book })); //[cite: 1]
 const quotes = QUOTES.map((quote, index) => ({ id: index + 1, ...quote })); //[cite: 1, 2]
+const locations = LOCATIONS.map((location, index) => ({ id: index + 1, ...location }));
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -112,6 +114,12 @@ function handleRoot() {
     }, // Added quote endpoints[cite: 2]
     image_endpoints: {
       "GET /images/:category/:type/:filename": "Retorna uma imagem (ex: /images/chars/classic/freddy.png)",
+    },
+    location_endpoints: {
+      "GET /locations": "Lista todas as localizações (com filtros opcionais)",
+      "GET /locations/random": "Retorna uma localização aleatória",
+      "GET /locations/:id": "Busca localização por ID numérico",
+      "GET /locations/search?q=": "Busca textual no nome ou jogo",
     },
     available_types: types,
     available_animals: animals,
@@ -238,6 +246,53 @@ function handleBookById({ id }) {
   return json(book);
 } //[cite: 1]
 
+// ── Locations ─────────────────────────────────────────────────────────────────
+
+function matchesLocationQuery(location, query) {
+  const q = query.toLowerCase();
+  return (
+    location.name.toLowerCase().includes(q) ||
+    location.game.toLowerCase().includes(q) ||
+    String(location.gameNumber).includes(q)
+  );
+}
+
+function handleLocations(searchParams) {
+  let result = [...locations];
+  const game = searchParams.get("game");
+  const gameNumber = searchParams.get("gameNumber");
+  const limit = searchParams.get("limit");
+  const offset = searchParams.get("offset");
+
+  if (game) result = result.filter((loc) => loc.game.toLowerCase() === game.toLowerCase());
+  if (gameNumber) result = result.filter((loc) => String(loc.gameNumber) === String(gameNumber));
+
+  const total = result.length;
+  const off = parseInt(offset) || 0;
+  const lim = parseInt(limit) || total;
+  result = result.slice(off, off + lim);
+  return json({ total, count: result.length, offset: off, limit: lim, locations: result });
+}
+
+function handleLocationsRandom() {
+  return json(locations[Math.floor(Math.random() * locations.length)]);
+}
+
+function handleLocationById({ id }) {
+  const numId = parseInt(id);
+  if (isNaN(numId)) return json({ error: "ID deve ser um número" }, 400);
+  const location = locations.find((loc) => loc.id === numId);
+  if (!location) return json({ error: `Localização com ID ${numId} não encontrada` }, 404);
+  return json(location);
+}
+
+function handleLocationSearch(searchParams) {
+  const q = searchParams.get("q");
+  if (!q || q.trim() === "") return json({ error: "Parâmetro ?q= é obrigatório" }, 400);
+  const result = locations.filter((loc) => matchesLocationQuery(loc, q.trim()));
+  return json({ query: q, total: result.length, locations: result });
+}
+
 // ── Quotes ────────────────────────────────────────────────────────────────────
 
 function handleQuotes(searchParams) {
@@ -298,6 +353,11 @@ export default {
     if (pathname === "/books/random") return handleBooksRandom();
     if (pathname === "/books/search") return handleBookSearch(sp);
 
+    // Locations
+    if (pathname === "/locations") return handleLocations(sp);
+    if (pathname === "/locations/random") return handleLocationsRandom();
+    if (pathname === "/locations/search") return handleLocationSearch(sp);
+
     // Quotes[cite: 2]
     if (pathname === "/quotes") return handleQuotes(sp);
     if (pathname === "/quotes/random") return handleQuotesRandom();
@@ -316,9 +376,12 @@ export default {
     const bookId = matchPath("/books/:id", pathname);
     if (bookId) return handleBookById(bookId);
 
+    const locationId = matchPath("/locations/:id", pathname);
+    if (locationId) return handleLocationById(locationId);
+
     const charName = matchPath("/characters/name/:name", pathname);
     if (charName) return handleCharacterByName(charName);
-    
+
     const charId = matchPath("/characters/:id", pathname);
     if (charId) return handleCharacterById(charId);
 

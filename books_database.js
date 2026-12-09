@@ -38,21 +38,21 @@ const BOOKS = [
     series: "Fazbear's Frights",
     year: 2019,
     number: 1,
-    img: "images/books/frights/1.png"
+    img: "images/books/frights/1-new.png"
   },
   {
     title: "Fetch",
     series: "Fazbear's Frights",
     year: 2020,
     number: 2,
-    img: "images/books/frights/2.png"
+    img: "images/books/frights/2-new.png"
   },
   {
     title: "1:35AM",
     series: "Fazbear's Frights",
     year: 2020,
     number: 3,
-    img: "images/books/frights/3.png"
+    img: "images/books/frights/3-new.png"
   },
   {
     title: "Step Closer",
@@ -124,56 +124,56 @@ const BOOKS = [
     series: "Tales from the Pizzaplex",
     year: 2022,
     number: 1,
-    img: "images/books/tales/1.png"
+    img: "images/books/tales/1-new.png"
   },
   {
     title: "Happs",
     series: "Tales from the Pizzaplex",
     year: 2022,
     number: 2,
-    img: "images/books/tales/2.png"
+    img: "images/books/tales/2-new.png"
   },
   {
     title: "Somniphobia",
     series: "Tales from the Pizzaplex",
     year: 2022,
     number: 3,
-    img: "images/books/tales/3.png"
+    img: "images/books/tales/3-new.png"
   },
   {
     title: "Submechanophobia",
     series: "Tales from the Pizzaplex",
     year: 2022,
     number: 4,
-    img: "images/books/tales/4.png"
+    img: "images/books/tales/4-new.png"
   },
   {
     title: "The Bobbiedots Conclusion",
     series: "Tales from the Pizzaplex",
     year: 2023,
     number: 5,
-    img: "images/books/tales/5.png"
+    img: "images/books/tales/5-new.png"
   },
   {
     title: "Nexie",
     series: "Tales from the Pizzaplex",
     year: 2023,
     number: 6,
-    img: "images/books/tales/6.png"
+    img: "images/books/tales/6-new.png"
   },
   {
     title: "Tiger Rock",
     series: "Tales from the Pizzaplex",
     year: 2023,
     number: 7,
-    img: "images/books/tales/7.png"
+    img: "images/books/tales/7-new.png"
   },
   {
     title: "B7-2",
     series: "Tales from the Pizzaplex",
     year: 2023,
     number: 8,
-    img: "images/books/tales/8.png"
+    img: "images/books/tales/8-new.png"
   },
   
   // === Graphic Novels (Frights) ===
@@ -238,7 +238,7 @@ const BOOKS = [
   {
     title: "Tales from the Pizzaplex Graphic Novel Collection #4",
     series: "Tales from the Pizzaplex Graphic Novel Collection",
-    year: 2026,
+    year: 2027,
     number: 4,
     img: "images/books/tales/graphic_4.png"
   },
@@ -399,6 +399,13 @@ const BOOKS = [
     number: 6,
     img: "images/books/misc/stickerpedia.png"
   },
+    {
+    title: "Five Nights at Freddy's: Ticket to Fun Ephemera Kit",
+    series: "Miscellaneous",
+    year: 2025,
+    number: 7,
+    img: "images/books/misc/ticket.png"
+  },
   
   // === Lore Relevant ===
   {
@@ -414,6 +421,13 @@ const BOOKS = [
     year: 2023,
     number: 2,
     img: "images/books/cookbook.png"
+  },
+  {
+    title: "The Official Five Nights at Freddy's Cookbook",
+    series: "Lore Relevant",
+    year: 2027,
+    number: 3,
+    img: "images/books/dessert.png"
   },
 ];
 

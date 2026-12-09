@@ -94,13 +94,13 @@ const LOCATIONS = [
   },
   {
     name: "Deep-Metal Mine",
-    game: "FNaF World",
+    game: "FNaF World Mines",
     gameNumber: 5,
     img: "images/locations/deep-metal_mine.png"
   },
   {
     name: "Mysterious Mine",
-    game: "FNaF World",
+    game: "FNaF World Mines",
     gameNumber: 5,
     img: "images/locations/mysterious_mine.png"
   },
@@ -130,61 +130,61 @@ const LOCATIONS = [
   },
   {
     name: "Halloween Backstage",
-    game: "FNaF World",
+    game: "FNaF World Halloween",
     gameNumber: 5,
     img: "images/locations/halloween_backstage.png"
   },
   {
     name: "FNaF 57: Freddy in Space",
-    game: "FNaF World",
+    game: "FNaF World Halloween",
     gameNumber: 5,
     img: "images/locations/freddy_in_space.png"
   },
   {
     name: "Foxy Fighters",
-    game: "FNaF World",
+    game: "FNaF World Halloween",
     gameNumber: 5,
     img: "images/locations/foxy_fighters.png"
   },
   {
     name: "Foxy.exe",
-    game: "FNaF World",
+    game: "FNaF World Halloween",
     gameNumber: 5,
     img: "images/locations/foxy_exe.png"
   },
   {
     name: "Chica's Magic Rainbow",
-    game: "FNaF World",
+    game: "FNaF World Halloween",
     gameNumber: 5,
     img: "images/locations/chicas_magic_rainbow.png"
   },
   {
     name: "Geist Lair",
-    game: "FNaF World",
+    game: "FNaF World Halloween",
     gameNumber: 5,
     img: "images/locations/geist_lair.png"
   },
   {
     name: "Flipside Layer 1",
-    game: "FNaF World",
+    game: "FNaF World Flipside",
     gameNumber: 5,
     img: "images/locations/layer_1_flipside.png"
   },
   {
     name: "Flipside Layer 2",
-    game: "FNaF World",
+    game: "FNaF World Flipside",
     gameNumber: 5,
     img: "images/locations/layer_2_flipside.png"
   },
   {
     name: "Flipside Layer 3",
-    game: "FNaF World",
+    game: "FNaF World Flipside",
     gameNumber: 5,
     img: "images/locations/layer_3_flipside.png"
   },
   {
     name: "Flipside Layer 4",
-    game: "FNaF World",
+    game: "FNaF World Flipside",
     gameNumber: 5,
     img: "images/locations/layer_4_flipside.png"
   },
